@@ -5,7 +5,7 @@
 <h1 align="center">rattle-gzip</h1>
 
 <p align="center">
-  <b>gzip and DEFLATE for <a href="https://github.com/anthropics/rattle">Rattle</a>, for files and for live messages.</b>
+  <b>gzip compression for <a href="https://github.com/anthropics/rattle">Rattle</a>, for files and for live messages.</b>
 </p>
 
 <p align="center">
