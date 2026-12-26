@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="docs/brand/banner.jpg" width="100%" alt="rattle-gzip: Smaller files. Smaller messages. Cross-checked against zlib. The picture is of Frostbite, a white rattlesnake in the snow.">
+  <img src="docs/brand/banner.jpg" width="100%" alt="rattle-framework-gzip: Smaller files and messages. Cross-checked with zlib. The picture is of Frostbite, a white rattlesnake in the snow.">
 </p>
 
-<h1 align="center">rattle-gzip</h1>
+<h1 align="center">rattle-framework-gzip</h1>
 
 <p align="center">
   <b>gzip compression for <a href="https://github.com/anthropics/rattle">Rattle</a>, for files and for live messages.</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/jtrefry/rattle-gzip/actions/workflows/test.yml"><img src="https://github.com/jtrefry/rattle-gzip/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://github.com/jtrefry/rattle-framework-gzip/actions/workflows/test.yml"><img src="https://github.com/jtrefry/rattle-framework-gzip/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
   <img src="https://img.shields.io/badge/never_panics-proved-12a071" alt="Never panics: proved">
   <img src="https://img.shields.io/badge/status-research_preview-orange" alt="Status: research preview">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
@@ -23,7 +23,7 @@
 
 This library makes data smaller, and restores it. It reads and writes the gzip format, which every browser understands. It can also compress a series of messages, where each message gets smaller because it is similar to the ones before it.
 
-**Building an app?** Start with a framework: [rattle-web](https://github.com/jtrefry/rattle-web) for websites, or [rattle-tiny-api](https://github.com/jtrefry/rattle-tiny-api) for JSON APIs. This library is one of the parts they are built from, and you can also use it on its own.
+**Building an app?** Start with a framework: [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) for websites, or [rattle-framework-api](https://github.com/jtrefry/rattle-framework-api) for JSON APIs. This library is one of the parts they are built from, and you can also use it on its own.
 
 ## Why it is built this way
 
@@ -98,7 +98,7 @@ Use `Compression::best()` for files that you compress once, when you build or st
 
 About as small as those of zlib, the library that most software uses. These are the sizes at level 9, compared with zlib in Python 3.12:
 
-| Input | Bytes | rattle-gzip | zlib |
+| Input | Bytes | rattle-framework-gzip | zlib |
 |---|---:|---:|---:|
 | HTML list | 307,780 | 25,476 | 25,448 |
 | JSON array | 823,505 | 62,425 | 62,395 |
@@ -137,7 +137,7 @@ If you set up your app by hand, add this to `MODULE.bazel`, and add `@rattle_fra
 bazel_dep(name = "rattle_framework_gzip")
 local_path_override(
     module_name = "rattle_framework_gzip",
-    path = "../rattle-gzip",
+    path = "../rattle-framework-gzip",
 )
 ```
 
@@ -151,11 +151,11 @@ You need x86-64 Linux, `git`, `curl`, and [Bazelisk](https://github.com/bazelbui
 mkdir rattle-dev && cd rattle-dev
 git clone https://github.com/anthropics/rattle
 git -C rattle checkout 3237c1496bb7566637d2bacf51c67d8c984d4e56
-git clone https://github.com/jtrefry/rattle-gzip
+git clone https://github.com/jtrefry/rattle-framework-gzip
 
 # Download the compiler, so that you do not have to build it
 mkdir -p rattle/rattle/build
-curl -fsSL -o rattle/rattle/build/rattle https://github.com/jtrefry/rattle-tiny-api/releases/download/rattle-3237c14/rattle
+curl -fsSL -o rattle/rattle/build/rattle https://github.com/jtrefry/rattle-framework-api/releases/download/rattle-3237c14/rattle
 echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  rattle/rattle/build/rattle" | sha256sum -c
 chmod +x rattle/rattle/build/rattle
 ```
@@ -163,7 +163,7 @@ chmod +x rattle/rattle/build/rattle
 Then run the program above:
 
 ```sh
-cd rattle-gzip
+cd rattle-framework-gzip
 bazel run //:shrink
 ```
 
