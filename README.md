@@ -131,12 +131,12 @@ python3 libs/rattle-framework/scripts/app.py add gzip
 
 It also adds any other libraries that this one needs.
 
-If you set up your app by hand, add this to `MODULE.bazel`, and add `@rattle_gzip//:gzip` to the `deps` in `BUILD.bazel`:
+If you set up your app by hand, add this to `MODULE.bazel`, and add `@rattle_framework_gzip//:gzip` to the `deps` in `BUILD.bazel`:
 
 ```
-bazel_dep(name = "rattle_gzip")
+bazel_dep(name = "rattle_framework_gzip")
 local_path_override(
-    module_name = "rattle_gzip",
+    module_name = "rattle_framework_gzip",
     path = "../rattle-gzip",
 )
 ```
