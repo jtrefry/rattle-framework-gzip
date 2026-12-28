@@ -16,24 +16,22 @@
 </p>
 
 <p align="center">
-  <a href="#what-does-this-library-do">The design</a> · <a href="#how-do-i-compress-a-page-and-a-series-of-messages">Example</a> · <a href="#which-functions-can-i-call">What is included</a> · <a href="#add-it-to-your-app">Add it to your app</a> · <a href="https://github.com/jtrefry/rattle-framework">All libraries</a>
+  <a href="#the-design">The design</a> · <a href="#an-example">Example</a> · <a href="#what-is-included">What is included</a> · <a href="#add-it-to-your-app">Add it to your app</a> · <a href="https://github.com/jtrefry/rattle-framework">All libraries</a>
 </p>
 
-## What does this library do?
+## The design
 
-This library makes data smaller, and it restores the original bytes. It reads and writes the gzip format, which every browser understands. It can also compress a series of messages. Each later message gets smaller because it is similar to the ones before it.
+This library makes data smaller, and restores it. It reads and writes the gzip format, which every browser understands. It can also compress a series of messages, where each message gets smaller because it is similar to the ones before it.
 
-If you are building an app, start with a framework. Use [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) for websites, or [rattle-framework-api](https://github.com/jtrefry/rattle-framework-api) for JSON APIs. [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) depends on this library, and so does [rattle-framework-websocket](https://github.com/jtrefry/rattle-framework-websocket) for live messages. You can also use this library on its own.
+**Building an app?** Start with a framework: [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) for websites, or [rattle-framework-api](https://github.com/jtrefry/rattle-framework-api) for JSON APIs. [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) is built from this library, and so is [rattle-framework-websocket](https://github.com/jtrefry/rattle-framework-websocket) for live messages. You can also use this library on its own.
 
-## Why compress pages and messages?
+## Why it is built this way
 
-Text such as HTML and JSON often shrinks to a tenth of its size. Pages then load faster and use less data.
+Text such as HTML and JSON often shrinks to a tenth of its size, so pages load faster and use less data.
 
-## Why does unpacking take a size limit?
+Unpacking data from a stranger is risky. A file of a few kilobytes can unpack to gigabytes and use up all the memory of a server. With this library you always say how large the result may be, so that cannot happen.
 
-Unpacking data from a stranger is risky. A file of a few kilobytes can unpack to gigabytes and use up all the memory of a server. This library always asks how large the result may be, so a small input cannot fill that memory.
-
-## How do I compress a page and a series of messages?
+## An example
 
 This program compresses a page and unpacks it again. Then it compresses two similar messages.
 
@@ -71,26 +69,26 @@ fn main() {
 }
 ```
 
-The program prints:
+It prints:
 
 ```text
 page 29890 -> 2385 bytes, same again: true
 messages 47 -> 52 bytes, then 47 -> 12 bytes
 ```
 
-The second message takes only 12 bytes, because most of it was already in the first one. CI builds this program on every change, and the compiler proves that it cannot panic.
+The second message takes only 12 bytes, because most of it was in the first one. CI builds this program on every change, and the compiler proves that it cannot panic.
 
-## Which functions can I call?
+## What is included
 
 | Name | What it does |
 |---|---|
-| `compress(data, level)` | This creates a gzip file. The same input always gives the same result. |
-| `decompress(data, limit)` | This unpacks a gzip file, up to the size that you allow. |
-| `deflate(data, level)`, `inflate(data, limit)` | These do the same work without the gzip header and checksum. |
-| `Deflater::new(level)`, then `message(data)` | This compresses a series of messages on one connection. |
-| `Compression::new(0..=9)`, `none`, `fast`, `best`, `default` | These set how hard the compressor tries. Higher levels make smaller output and take more time. The default is 6. |
-| `crc32(data)`, `Crc32` | These calculate only the checksum. |
-| `Error` | This says why unpacking failed: `Truncated`, `Invalid`, `TooLarge`, or `Checksum`. |
+| `compress(data, level)` | Creates a gzip file. The same input always gives the same result |
+| `decompress(data, limit)` | Unpacks a gzip file, up to the size that you allow |
+| `deflate(data, level)`, `inflate(data, limit)` | The same without the gzip header and checksum |
+| `Deflater::new(level)`, then `message(data)` | Compresses a series of messages on one connection |
+| `Compression::new(0..=9)`, `none`, `fast`, `best`, `default` | How hard to try. Higher levels are smaller but slower. The default is 6 |
+| `crc32(data)`, `Crc32` | Calculates only the checksum |
+| `Error` | Why unpacking failed: `Truncated`, `Invalid`, `TooLarge` or `Checksum` |
 
 The names follow Rust's [`flate2`](https://docs.rs/flate2).
 
@@ -98,7 +96,7 @@ Use `Compression::best()` for files that you compress once, when you build or st
 
 ## How small are the results?
 
-The results are about as small as those of zlib, the library that most software uses. These are the sizes at level 9, compared with zlib in Python 3.12:
+About as small as those of zlib, the library that most software uses. These are the sizes at level 9, compared with zlib in Python 3.12:
 
 | Input | Bytes | rattle-framework-gzip | zlib |
 |---|---:|---:|---:|
@@ -110,18 +108,18 @@ The results are about as small as those of zlib, the library that most software 
 
 You can repeat the comparison with `scripts/crosscheck.sh`.
 
-## What does this library refuse?
+## What it protects you from
 
-- **Small files that unpack to a huge size.** Unpacking stops with `TooLarge` before the result reaches your limit.
-- **Damaged or altered files.** The library refuses them, and it also refuses a file with extra data at the end.
+- **Small files that unpack to a huge size.** Unpacking stops with `TooLarge` before it reaches your limit.
+- **Damaged or altered files.** They are refused, and so is a file with extra data at the end.
 
-Gzip cannot hide sizes. Do not compress a secret together with text that a stranger can choose. The stranger could learn the secret by watching how the size changes.
+**It cannot hide sizes.** Do not compress a secret together with text that a stranger can choose. The stranger could learn the secret by watching how the size changes.
 
-## How is it tested?
+## How it is tested
 
-- The tests compress data of many kinds at all ten levels and unpack it again.
-- The tests unpack files made by zlib and Python, and Python unpacks files made here.
-- The tests cut files off at every byte and change files at every byte. None of those files gives wrong data without an error.
+- Data of many kinds is compressed at all ten levels and unpacked again.
+- Files made by zlib and Python are unpacked here, and files made here are unpacked by Python.
+- Files are cut off at every byte and changed at every byte. None of them gives wrong data without an error.
 
 ## Add it to your app
 
@@ -171,24 +169,24 @@ bazel run //:shrink
 
 The first build takes 10 minutes or more, because it also checks the proofs of Rattle's own library. Later builds are much faster.
 
-## Where is this library used?
+## See it in a real game
 
 [![A hiker on a forest path at a coiled golden rattlesnake, with a red ring that shows how far it can bite.](https://raw.githubusercontent.com/jtrefry/rattle-trail/main/docs/images/trail.jpg)](https://rattletrail.com)
 
-You can [play Rattle Trail now](https://rattletrail.com), free, in your browser. It is a multiplayer 3D game, and it is the showcase for the whole family of libraries. The game packs its live updates with this library, and those updates shrink to about 3.5% of their size. The [game's code](https://github.com/jtrefry/rattle-trail) is open too.
+**[Play Rattle Trail now](https://rattletrail.com)**, free in your browser. It is a multiplayer 3D game, and the showcase for the whole family. Its live updates are packed with this library, and shrink to about 3.5% of their size. The [game's code](https://github.com/jtrefry/rattle-trail) is open too.
 
-## What should I know before I use it in production?
+## Before you use it in production
 
 - **Rattle is a research preview.** Anthropic says that it has not been security audited and should not be used in production. The same is true of this library.
-- **The compiler proves memory safety, and tests check the results.** The compiler proves that this library is memory safe and can never panic. The proof does not show that the library does the right thing. We use tests for that. [Rattle's threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) explains what the proofs assume.
-- **Running out of memory still stops the program.**
+- **Know what the proof covers.** The compiler proves that this library is memory safe and can never panic. It does not prove that the library does the right thing. We use tests for that. [Rattle's threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) explains what the proofs assume.
+- **Running out of memory** still stops the program.
 
-## Where can I read more?
+## More
 
 This is one of the small libraries that make up [rattle-framework](https://github.com/jtrefry/rattle-framework). Its documentation explains [the goals](https://github.com/jtrefry/rattle-framework/blob/main/docs/goals.md), [how the libraries fit together](https://github.com/jtrefry/rattle-framework/blob/main/docs/dependencies.md), and [every feature you can use today](https://github.com/jtrefry/rattle-framework/blob/main/docs/features.md).
 
 To work on this library, start with [AGENTS.md](AGENTS.md). Run the tests with `bazel test //...` and `scripts/crosscheck.sh` on x86-64 Linux.
 
-The snake at the top is Frostbite, one of the rare snakes to be found in [Rattle Trail](https://github.com/jtrefry/rattle-trail).
+The snake at the top is Frostbite, one of the rare ones to be found in [Rattle Trail](https://github.com/jtrefry/rattle-trail).
 
-This library uses the MIT License. See [LICENSE](LICENSE). It is an independent project, and it is not affiliated with Anthropic.
+MIT License. See [LICENSE](LICENSE). An independent project, not affiliated with Anthropic.
