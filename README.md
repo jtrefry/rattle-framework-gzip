@@ -123,15 +123,19 @@ You can repeat the comparison with `scripts/crosscheck.sh`.
 
 ## Add it to your app
 
-If you created your app with [rattle-framework](https://github.com/jtrefry/rattle-framework/blob/main/docs/start.md), run this in the app's folder:
+You can add this library with the rattle-framework script, or you can clone it yourself. An app that you created with [rattle-framework](https://github.com/jtrefry/rattle-framework/blob/main/docs/start.md) uses the script. An app that you set up by hand lists this library in Bazel.
+
+### How do I add it with the script?
+
+The script adds this library, and any other libraries that it needs. If you created your app with rattle-framework, run this command in the app's folder:
 
 ```sh
 python3 libs/rattle-framework/scripts/app.py add gzip
 ```
 
-It also adds any other libraries that this one needs.
+### How do I add a clone by hand?
 
-If you set up your app by hand, add this to `MODULE.bazel`, and add `@rattle_framework_gzip//:gzip` to the `deps` in `BUILD.bazel`:
+The Bazel module for this library is named `rattle_framework_gzip`. Put a clone of the library next to your app, at `../rattle-framework-gzip`. Then add this to `MODULE.bazel`, and add `@rattle_framework_gzip//:gzip` to the `deps` in `BUILD.bazel`:
 
 ```
 bazel_dep(name = "rattle_framework_gzip")
@@ -141,7 +145,9 @@ local_path_override(
 )
 ```
 
-For the shared registry and clone instructions, see [docs/start.md](https://github.com/jtrefry/rattle-framework/blob/main/docs/start.md).
+### Where are the shared clone and registry instructions?
+
+A hand-built app can clone this library, or it can get a listed library from the unofficial community registry. [Start an app](https://github.com/jtrefry/rattle-framework/blob/main/docs/start.md) has the shared instructions for both of those paths.
 
 ## Run the example yourself
 
