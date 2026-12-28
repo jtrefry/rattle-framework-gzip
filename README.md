@@ -23,7 +23,7 @@
 
 This library makes data smaller, and restores it. It reads and writes the gzip format, which every browser understands. It can also compress a series of messages, where each message gets smaller because it is similar to the ones before it.
 
-**Building an app?** Start with a framework: [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) for websites, or [rattle-framework-api](https://github.com/jtrefry/rattle-framework-api) for JSON APIs. This library is one of the parts they are built from, and you can also use it on its own.
+**Building an app?** Start with a framework: [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) for websites, or [rattle-framework-api](https://github.com/jtrefry/rattle-framework-api) for JSON APIs. [rattle-framework-web](https://github.com/jtrefry/rattle-framework-web) is built from this library, and so is [rattle-framework-websocket](https://github.com/jtrefry/rattle-framework-websocket) for live messages. You can also use this library on its own.
 
 ## Why it is built this way
 
