@@ -9,5 +9,6 @@
 - Keep this library minimal: gzip and raw DEFLATE only, for what the Rattle web libraries use.
 - Keep the library proved. Do not add `proved = False` targets.
 - Use the Rust dialect and Bazel. Start each file with `SPDX-License-Identifier: MIT`. Put no copyright notice of our own on anything, and keep every notice of an outside project.
+- A number with a limit has a contract that says the limit. `Compression::new` is the model: whatever it is given, the level is never above 9.
 - A change is done when `bazel test //...` and `scripts/crosscheck.sh` pass.
 - Local Bazel builds use sibling clones under the parent folder. Publish with a git tag.

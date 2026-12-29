@@ -20,28 +20,38 @@ pub struct Compression(u8);
 impl Compression {
     /// Level 0 to 9. Higher levels are smaller and slower. Values above 9
     /// mean 9.
-    pub fn new(level: u8) -> Compression {
+    pub fn new(level: u8) -> Compression
+        ensures { result.field-0 ≡ min level 9 }
+    {
         Compression(level.min(9))
     }
 
     /// Level 0: stored blocks, no compression.
-    pub fn none() -> Compression {
+    pub fn none() -> Compression
+        ensures { result.field-0 ≡ 0 }
+    {
         Compression(0)
     }
 
     /// Level 1: fastest.
-    pub fn fast() -> Compression {
+    pub fn fast() -> Compression
+        ensures { result.field-0 ≡ 1 }
+    {
         Compression(1)
     }
 
     /// Level 9: smallest. Use it for assets compressed once at build or
     /// startup time.
-    pub fn best() -> Compression {
+    pub fn best() -> Compression
+        ensures { result.field-0 ≡ 9 }
+    {
         Compression(9)
     }
 
     /// The level, 0 to 9.
-    pub fn level(&self) -> u8 {
+    pub fn level(&self) -> u8
+        ensures { result ≡ self.now.field-0 }
+    {
         self.0
     }
 }
