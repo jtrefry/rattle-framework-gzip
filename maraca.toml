@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "rattle_framework_gzip"
+crate_name = "gzip"
+version = "0.4.0"
+edition = "2026"
+kind = "lib"
+description = "Formally verified Rattle CRC32, DEFLATE, and gzip compression library (mirror of jtrefry/rattle-framework-gzip)."
+license = "MIT"
+repository = "https://github.com/jtrefry/rattle-framework-gzip"
+keywords = ["rattle", "gzip", "deflate", "crc32", "compression", "verified"]
+const_eval = false
+unproved_tests = ["crc32-tests", "deflate-tests", "error-tests", "gzip-tests", "huffman-tests", "inflate-tests", "tests", "tables-tests"]
+
+[toolchain]
+rattle = "0.1.0"
+require_proved = true
+
+[dependencies]
