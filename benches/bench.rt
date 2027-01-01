@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MIT
+
+//! How long the main functions take. `maraca bench` builds and runs this
+//! program, and reads the lines that it prints:
+//! `BENCH <function> <nanoseconds for one call> <MB per second>`.
+
+#![dialect(Rust)]
+
+use std::hint::black_box;
+use std::time::Instant;
+
+use gzip::{compress, crc32, decompress, Compression, Deflater};
+
+const ROUNDS: u32 = 7;
+
+/// The fastest of some rounds, since everything else on the computer can only
+/// make a round slower.
+fn measure(name: &str, calls: u32, bytes: usize, work: impl Fn()) {
+    let mut best = f64::MAX;
+    for _ in 0..ROUNDS {
+        let start = Instant::now();
+        for _ in 0..calls {
+            work();
+        }
+        let each = start.elapsed().as_nanos() as f64 / calls as f64;
+        if each < best {
+            best = each;
+        }
+    }
+    println!("BENCH {name} {best:.1} {:.1}", bytes as f64 * 1000.0 / best);
+}
+
+fn main() {
+    let mut page = String::new();
+    for number in 0..2_000u32 {
+        page.push_str(&format!("<li class=\"note\">Line {number} of the list, and {} more</li>\n", number.wrapping_mul(2_654_435_761)));
+    }
+    let page = page.as_bytes();
+    measure("crc32", 50, page.len(), || {
+        black_box(crc32(black_box(page)));
+    });
+    measure("compress_fast", 5, page.len(), || {
+        black_box(compress(black_box(page), Compression::fast()));
+    });
+    measure("compress_best", 2, page.len(), || {
+        black_box(compress(black_box(page), Compression::best()));
+    });
+    let small = compress(page, Compression::best());
+    measure("decompress", 10, page.len(), || {
+        black_box(decompress(black_box(&small), 10_000_000).is_ok());
+    });
+    // Two messages of one connection, each packed with help from the one before.
+    let message = b"{\"player\":\"scout\",\"x\":12.5,\"z\":-3.25,\"bites\":0}";
+    measure("deflater_two_messages", 50, message.len() * 2, || {
+        let mut stream = Deflater::new(Compression::fast());
+        black_box(stream.message(black_box(message)));
+        black_box(stream.message(black_box(message)));
+    });
+}

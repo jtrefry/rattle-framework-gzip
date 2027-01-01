@@ -1,0 +1,26 @@
+-- SPDX-License-Identifier: MIT
+
+-- The fixed code lengths of RFC 1951, section 3.2.6.
+from RattleGenerated.Prelude use ThisTarget
+mod Tables {𝓁} ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ, ◌-◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Auto use with_elements
+use Rattle.gzip.crate.needs {𝓁} as needs
+from native.List use length, lengths, replicate, take, take_of_length-le
+from std.List use List, append_assoc, ◌++◌
+from std.Path use ◌≡◌
+
+-- Making a list longer keeps what it has.
+longer : (items : List ℕ) (len value : ℕ) → length items ≤ len
+    → take len items ++ replicate (len - length items) value ≡ items ++ replicate (len - length items) value
+longer items len value fits = grind only (take_of_length-le items fits)
+
+pub tables-fixed_literal_lengths-returns : needs.tables-fixed_literal_lengths-returns-goal
+tables-fixed_literal_lengths-returns k =
+    let a = k.borrow-resize_with_copies.new in
+    let b = k.borrow-resize_with_copies-2.new in
+    let c = k.borrow-resize_with_copies-3.new in
+    let one : a ≡ replicate 144 8 = grind (with_elements) in
+    let two : b ≡ replicate 144 8 ++ replicate 112 9 = grind (with_elements, lengths, one, longer a 256 9) in
+    let three : c ≡ (replicate 144 8 ++ replicate 112 9) ++ replicate 24 7 = grind (with_elements, lengths, two, longer b 280 7) in
+    grind (with_elements, lengths, append_assoc, three, longer c 288 8)

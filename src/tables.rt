@@ -2,6 +2,8 @@
 
 //! Fixed tables from RFC 1951.
 
+ghost { from native.List use replicate };
+
 /// Shortest match length.
 pub const MIN_MATCH: usize = 3;
 /// Longest match length.
@@ -67,19 +69,23 @@ pub fn distance_symbol(distance: usize) -> usize {
 }
 
 /// Code lengths of the fixed literal and length code.
-pub fn fixed_literal_lengths() -> Vec<u8> {
-    let mut lengths = vec![8u8; 288];
-    for length in lengths.iter_mut().take(256).skip(144) {
-        *length = 9;
-    }
-    for length in lengths.iter_mut().take(280).skip(256) {
-        *length = 7;
-    }
+#[total]
+pub fn fixed_literal_lengths() -> Vec<u8>
+    ensures { result ≡ replicate 144 8 ++ replicate 112 9 ++ replicate 24 7 ++ replicate 8 8 }
+{
+    let mut lengths = Vec::new();
+    lengths.resize_with_copies(144, 8);
+    lengths.resize_with_copies(256, 9);
+    lengths.resize_with_copies(280, 7);
+    lengths.resize_with_copies(288, 8);
     lengths
 }
 
 /// Code lengths of the fixed distance code.
-pub fn fixed_distance_lengths() -> Vec<u8> {
+#[total]
+pub fn fixed_distance_lengths() -> Vec<u8>
+    ensures { result ≡ replicate 30 5 }
+{
     vec![5u8; 30]
 }
 
