@@ -3,7 +3,7 @@
 [package]
 name = "rattle_framework_gzip"
 crate_name = "gzip"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2026"
 kind = "lib"
 description = "Formally verified Rattle CRC32, DEFLATE, and gzip compression library (mirror of jtrefry/rattle-framework-gzip)."
